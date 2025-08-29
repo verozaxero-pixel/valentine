@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Erwin, Cintaku - Melmoy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital@1&family=Raleway:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(to right, #1a1a2e, #16213e, #0f3460);
+            color: #fff;
+            font-family: 'Raleway', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #e94584;
+            opacity: 0.7;
+            z-index: -1;
+            animation: fall 5s linear infinite;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            margin: 20px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 2s, transform 2s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #e94584;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.8rem;
+            margin: 25px 0 15px;
+            color: #f0a500;
+        }
+        
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .photo-placeholder {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #e94584, #f0a500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 5px solid #e94584;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.5s;
+        }
+        
+        .photo-placeholder:hover {
+            transform: scale(1.05);
+        }
+        
+        .photo-placeholder i {
+            font-size: 4rem;
+            color: #fff;
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #e94584, #f0a500);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 30px 0;
+            transition: all 0.3s;
+            font-family: 'Raleway', sans-serif;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(233, 69, 132, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(233, 69, 132, 0.6);
+            background: linear-gradient(to right, #f0a500, #e94584);
+        }
+        
+        .hidden-message {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            border-left: 5px solid #e94584;
+        }
+        
+        .letter {
+            text-align: left;
+            padding: 20px;
+            font-style: italic;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .letter:before {
+            content: """;
+            font-size: 5rem;
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            color: rgba(255, 255, 255, 0.1);
+            font-family: Arial, sans-serif;
+        }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            text-align: right;
+            margin-top: 20px;
+            color: #f0a500;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .envelope {
+            width: 300px;
+            height: 200px;
+            background: linear-gradient(to right, #e94584, #f0a500);
+            margin: 30px auto;
+            position: relative;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.5s;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .envelope:before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-bottom: 50px solid #d43375;
+            transform-origin: bottom;
+            transition: all 0.5s;
+        }
+        
+        .envelope.open:before {
+            transform: rotateX(180deg);
+            z-index: -1;
+        }
+        
+        .envelope .letter-inside {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            height: 85%;
+            background: white;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d43375;
+            font-weight: bold;
+            transition: all 0.5s;
+            opacity: 0;
+            padding: 10px;
+            text-align: center;
+        }
+        
+        .envelope.open .letter-inside {
+            opacity: 1;
+            transform: translate(-50%, -50px);
+        }
+        
+        .photo-collage {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px 0;
+        }
+        
+        .photo-item {
+            width: 120px;
+            height: 120px;
+            border-radius: 10px;
+            background: linear-gradient(45deg, #1a1a2e, #0f3460);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #e94584;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        
+        .photo-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .photo-item i {
+            font-size: 2rem;
+            color: #f0a500;
+        }
+        
+        .memory-timeline {
+            margin: 30px 0;
+            text-align: left;
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .memory-timeline:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 5px;
+            background: linear-gradient(to bottom, #e94584, #f0a500);
+            border-radius: 10px;
+        }
+        
+        .memory {
+            margin-bottom: 20px;
+            position: relative;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .memory:before {
+            content: '';
+            position: absolute;
+            left: -35px;
+            top: 15px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #f0a500;
+        }
+        
+        .memory h3 {
+            color: #f0a500;
+            margin-bottom: 10px;
+        }
+        
+        .countdown {
+            font-size: 1.5rem;
+            margin: 20px 0;
+            color: #f0a500;
+            font-weight: bold;
+        }
+        
+        .song-btn {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #e94584;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .song-btn:hover {
+            background: #e94584;
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            .envelope {
+                width: 250px;
+                height: 150px;
+            }
+            
+            .envelope:before {
+                border-left: 125px solid transparent;
+                border-right: 125px solid transparent;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hati jatuh sebagai background -->
+    <div id="hearts-container"></div>
+    
+    <div class="container" id="main-container">
+        <h1>Untuk Erwin Setiyanto,</h1>
+        
+        <div class="photo-placeholder">
+            <i class="fas fa-heart"></i>
+        </div>
+        
+        <p>Hari Valentine ini, aku ingin mengungkapkan sesuatu yang telah lama tersimpan di hatiku...</p>
+        
+        <button class="btn" id="surprise-btn">Buka Kejutan Istimewa</button>
+        
+        <div class="hidden-message" id="hidden-message">
+            <h2>Kamu adalah Sunshine-ku</h2>
+            
+            <div class="letter">
+                <p>Erwin yang selalu ada dalam pikiranku,</p>
+                <p>Setiap hari bersamamu adalah anugerah yang tak terhingga. Senyummu, tawamu, dan kebaikan hatimu telah mencuri hatiku sepenuhnya.</p>
+                <p>Di hari Valentine ini, aku ingin kau tahu bahwa kau adalah orang yang sangat spesial dalam hidupku. Terima kasih telah menjadi dirimu sendiri dan telah membuatku merasa dicintai.</p>
+                <p>Aku mungkin tidak selalu sempurna, tetapi satu hal yang pasti: perasaanku padamu sangat nyata dan tulus.</p>
+                <p>Dengan semua cinta,</p>
+                <div class="signature">Melita Reka P (Melmoy)</div>
+            </div>
+            
+            <h2>Kenangan Indah Kita</h2>
+            <div class="memory-timeline">
+                <div class="memory">
+                    <h3>Pertemuan Pertama</h3>
+                    <p>Hari itu ketika pertama kali kita bertemu, aku langsung tahu ada sesuatu yang spesial tentangmu.</p>
+                </div>
+                <div class="memory">
+                    <h3>Tawa Bersama</h3>
+                    <p>Setiap tawa yang kita bagikan terukir indah dalam ingatanku.</p>
+                </div>
+                <div class="memory">
+                    <h3>Dukunganmu</h3>
+                    <p>Terima kasih untuk semua dukungan dan pengertian yang selalu kau berikan.</p>
+                </div>
+            </div>
+            
+            <div class="photo-collage">
+                <div class="photo-item"><i class="fas fa-smile"></i></div>
+                <div class="photo-item"><i class="fas fa-heart"></i></div>
+                <div class="photo-item"><i class="fas fa-gift"></i></div>
+                <div class="photo-item"><i class="fas fa-music"></i></div>
+            </div>
+            
+            <h2>Hitungan Mundur Kebahagiaan</h2>
+            <div class="countdown" id="countdown">00:00:00:00</div>
+            <p>Waktu sampai kita bertemu lagi dan membuat lebih banyak kenangan indah.</p>
+            
+            <div class="envelope" id="envelope">
+                <div class="letter-inside">
+                    <p>Aku mencintaimu lebih dari kata-kata yang bisa diucapkan ❤️</p>
+                </div>
+            </div>
+            
+            <button class="song-btn" id="song-btn"><i class="fas fa-music"></i> Putar Lagu Romantis</button>
+            
+            <div class="footer">
+                <p>Dibuat dengan ❤️ oleh Melmoy untuk Erwin Setiyanto</p>
+                <p>14 Februari 2023</p>
+            </div>
+        </div>
+    </div>
+
+    <audio id="romantic-song" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Membuat efek hati jatuh
+            function createHearts() {
+                const heartsContainer = document.getElementById('hearts-container');
+                const numberOfHearts = 30;
+                
+                for (let i = 0; i < numberOfHearts; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '❤️';
+                    
+                    // Posisi acak
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 4 + 3) + 's';
+                    heart.style.animationDelay = Math.random() * 5 + 's';
+                    heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                    
+                    heartsContainer.appendChild(heart);
+                }
+            }
+            
+            // Animasi munculnya konten utama
+            setTimeout(function() {
+                const container = document.getElementById('main-container');
+                container.style.opacity = 1;
+                container.style.transform = 'translateY(0)';
+            }, 1000);
+            
+            // Tombol kejutan
+            document.getElementById('surprise-btn').addEventListener('click', function() {
+                const hiddenMessage = document.getElementById('hidden-message');
+                const button = this;
+                
+                // Animasi tombol
+                button.style.transform = 'scale(1.1)';
+                button.style.opacity = 0.7;
+                
+                setTimeout(function() {
+                    hiddenMessage.style.display = 'block';
+                    button.style.display = 'none';
+                    
+                    // Animasi munculnya pesan tersembunyi
+                    setTimeout(function() {
+                        hiddenMessage.style.opacity = 1;
+                        hiddenMessage.style.transform = 'translateY(0)';
+                    }, 100);
+                    
+                    // Memainkan efek suara
+                    try {
+                        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                        const oscillator = audioContext.createOscillator();
+                        oscillator.type = 'sine';
+                        oscillator.frequency.setValueAtTime(261.63, audioContext.currentTime); // C4
+                        oscillator.frequency.setValueAtTime(329.63, audioContext.currentTime + 0.1); // E4
+                        oscillator.frequency.setValueAtTime(392.00, audioContext.currentTime + 0.2); // G4
+                        
+                        const gainNode = audioContext.createGain();
+                        gainNode.gain.setValueAtTime(0.5, audioContext.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                        
+                        oscillator.connect(gainNode);
+                        gainNode.connect(audioContext.destination);
+                        
+                        oscillator.start();
+                        oscillator.stop(audioContext.currentTime + 0.5);
+                    } catch (e) {
+                        console.log('Audio tidak didukung di browser ini');
+                    }
+                    
+                    // Memulai hitungan mundur
+                    startCountdown();
+                }, 500);
+            });
+            
+            // Amplop yang bisa dibuka
+            document.getElementById('envelope').addEventListener('click', function() {
+                this.classList.toggle('open');
+            });
+            
+            // Tombol lagu
+            const songBtn = document.getElementById('song-btn');
+            const romanticSong = document.getElementById('romantic-song');
+            let isPlaying = false;
+            
+            songBtn.addEventListener('click', function() {
+                if (isPlaying) {
+                    romanticSong.pause();
+                    songBtn.innerHTML = '<i class="fas fa-music"></i> Putar Lagu Romantis';
+                } else {
+                    romanticSong.play();
+                    songBtn.innerHTML = '<i class="fas fa-pause"></i> Jeda Lagu';
+                }
+                isPlaying = !isPlaying;
+            });
+            
+            // Hitungan mundur
+            function startCountdown() {
+                // Set target date (3 days from now)
+                const targetDate = new Date();
+                targetDate.setDate(targetDate.getDate() + 3);
+                
+                function updateCountdown() {
+                    const now = new Date();
+                    const difference = targetDate - now;
+                    
+                    if (difference <= 0) {
+                        document.getElementById('countdown').textContent = "00:00:00:00";
+                        return;
+                    }
+                    
+                    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+                    
+                    document.getElementById('countdown').textContent = 
+                        `${days.toString().padStart(2, '0')}:${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                }
+                
+                updateCountdown();
+                setInterval(updateCountdown, 1000);
+            }
+            
+            // Inisialisasi efek hati
+            createHearts();
+        });
+    </script>
+</body>
+</html>
